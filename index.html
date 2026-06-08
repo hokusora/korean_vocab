@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Korean Flashcard - Học Từ Vựng Tiếng Hàn</title>
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Cấu hình màu pastel và animation tuỳ chỉnh cho Tailwind
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "pastel-pink": "#fce4ec",
+              "pastel-purple": "#f3e5f5",
+              "pastel-lavender": "#ede7f6",
+              "accent-pink": "#ec4899",
+              "accent-purple": "#a855f7",
+              "deep-purple": "#7c3aed",
+            },
+            animation: {
+              "float-slow": "float 10s ease-in-out infinite",
+              "float-medium": "float 8s ease-in-out infinite",
+              "float-fast": "float 6s ease-in-out infinite",
+              twinkle: "twinkle 3s ease-in-out infinite",
+              "slide-up": "slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+              "slide-down": "slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              "fade-in": "fadeIn 0.35s ease-out",
+              "scale-in": "scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              "bounce-gentle":
+                "bounceGentle 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": {
+                  transform: "translateY(0px) rotate(0deg) scale(1)",
+                },
+                "25%": {
+                  transform: "translateY(-30px) rotate(3deg) scale(1.05)",
+                },
+                "50%": {
+                  transform: "translateY(-15px) rotate(-2deg) scale(0.95)",
+                },
+                "75%": {
+                  transform: "translateY(-40px) rotate(1deg) scale(1.03)",
+                },
+              },
+              twinkle: {
+                "0%, 100%": { opacity: "0.3", transform: "scale(1)" },
+                "50%": { opacity: "0.8", transform: "scale(1.8)" },
+              },
+              slideUp: {
+                "0%": { opacity: "0", transform: "translateY(24px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              slideDown: {
+                "0%": { opacity: "0", transform: "translateY(-12px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              scaleIn: {
+                "0%": { opacity: "0", transform: "scale(0.9)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              bounceGentle: {
+                "0%": { transform: "scale(0.95)" },
+                "40%": { transform: "scale(1.04)" },
+                "70%": { transform: "scale(0.98)" },
+                "100%": { transform: "scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="relative min-h-screen text-gray-800">
+    <!-- Các phần tử nền trang trí -->
+    <div class="bg-orb bg-orb-1 animate-float-slow"></div>
+    <div class="bg-orb bg-orb-2 animate-float-medium"></div>
+    <div class="bg-orb bg-orb-3 animate-float-fast"></div>
+    <div class="bg-orb bg-orb-4 animate-float-medium"></div>
+
+    <!-- Những chấm sáng lấp lánh -->
+    <div class="star-dot" style="top: 12%; left: 8%; animation-delay: 0s"></div>
+    <div
+      class="star-dot"
+      style="
+        top: 25%;
+        right: 12%;
+        animation-delay: 1.2s;
+        width: 3px;
+        height: 3px;
+      "
+    ></div>
+    <div
+      class="star-dot"
+      style="
+        top: 60%;
+        left: 18%;
+        animation-delay: 2.1s;
+        width: 5px;
+        height: 5px;
+      "
+    ></div>
+    <div
+      class="star-dot"
+      style="top: 70%; right: 22%; animation-delay: 0.7s"
+    ></div>
+    <div
+      class="star-dot"
+      style="
+        top: 35%;
+        left: 70%;
+        animation-delay: 1.8s;
+        width: 3px;
+        height: 3px;
+      "
+    ></div>
+    <div
+      class="star-dot"
+      style="
+        top: 80%;
+        left: 45%;
+        animation-delay: 2.6s;
+        width: 4px;
+        height: 4px;
+      "
+    ></div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Container ứng dụng -->
+    <div
+      id="app"
+      class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-h-screen"
+    >
+      <header class="text-center mb-8 sm:mb-12 animate-fade-in">
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2"
+          style="
+            background: linear-gradient(135deg, #ec4899, #a855f7, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          "
+        >
+          🇰🇷 Korean Flashcard
+        </h1>
+        <p class="text-sm sm:text-base text-purple-700/60 font-medium">
+          Học từ vựng tiếng Hàn hiệu quả với flashcard
+        </p>
+      </header>
+
+      <main id="main-content" class="animate-fade-in">
+        <!-- View sẽ được render động bởi JS -->
+      </main>
+    </div>
+
+    <!-- Modal overlay -->
+    <div
+      id="modal-overlay"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden"
+      style="
+        background: rgba(30, 27, 75, 0.35);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      "
+    ></div>
+
+    <!-- Dialog xác nhận -->
+    <div
+      id="confirm-overlay"
+      class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden"
+      style="
+        background: rgba(30, 27, 75, 0.4);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      "
+    >
+      <div
+        class="glass-modal p-6 sm:p-8 max-w-md w-full text-center animate-scale-in"
+      >
+        <div class="text-4xl mb-3">⚠️</div>
+        <p id="confirm-message" class="text-gray-700 font-medium mb-1 text-lg">
+          Bạn có chắc chắn?
+        </p>
+        <p id="confirm-submessage" class="text-sm text-gray-500 mb-6">
+          Hành động này không thể hoàn tác.
+        </p>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button id="confirm-cancel-btn" class="btn-ghost px-6 py-2.5">
+            Hủy
+          </button>
+          <button
+            id="confirm-ok-btn"
+            class="btn-primary px-6 py-2.5"
+            style="
+              background: linear-gradient(135deg, #aab1f7, #ffb8ff);
+              box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+            "
+          >
+            Xóa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logic ứng dụng -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
